@@ -1,0 +1,51 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STEADY</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 20px; }
+        h1 { margin-top: 40px; }
+        .message { background: #f4f4f4; padding: 15px; margin: 20px 0; border-left: 4px solid #555; white-space: pre-line; }
+        .log { border-bottom: 1px solid #ddd; padding: 10px 0; }
+        input, button { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<h1>STEADY</h1>
+<p>A self-efficacy stabilizer for long-term builders.</p>
+
+<div class="message">{{ message }}</div>
+<div class="message">{{ weekly_summary }}</div>
+<div class="message">{{ monthly_summary }}</div>
+
+<h3>Daily Log</h3>
+<form method="post" action="/log">
+    <label>Effort (1–5)</label>
+    <input type="number" name="effort" min="1" max="5" required>
+
+    <label>Substance (what exists now)</label>
+    <input type="text" name="substance" required>
+
+    <label>Friction (what made it hard)</label>
+    <input type="text" name="friction" required>
+
+    <button type="submit">Log Today</button>
+</form>
+
+<h3>Your Evidence</h3>
+{% for log in logs %}
+<div class="log">
+    <strong>{{ log.day }}</strong><br>
+    Effort: {{ log.effort }}<br>
+    Substance: {{ log.substance }}<br>
+    Friction: {{ log.friction }}
+</div>
+{% endfor %}
+
+</body>
+</html>
+```
